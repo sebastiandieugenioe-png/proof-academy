@@ -4,6 +4,7 @@ Backend test suite for OSC Feedback system
 Tests POST /api/feedback (public) and admin endpoints
 """
 
+import os
 import requests
 import time
 import uuid
@@ -16,7 +17,7 @@ API_BASE = f"{BASE_URL}/api"
 
 # Admin credentials
 ADMIN_EMAIL = "sebastiandieugenioe@gmail.com"
-ADMIN_PASSWORD = "preview-only-change-in-prod"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")  # set in your shell, never in the repo
 
 # Test results tracking
 test_results = {

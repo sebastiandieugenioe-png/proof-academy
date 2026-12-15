@@ -133,7 +133,7 @@ backend:
           **FINAL RESULT: ALL 11 ITEMS PASS**
           
           Comprehensive verification performed in preview environment (https://proof-academy.preview.emergentagent.com).
-          Admin credentials: sebastiandieugenioe@gmail.com / preview-only-change-in-prod.
+          Admin credentials: sebastiandieugenioe@gmail.com / <ADMIN_PASSWORD from env>.
           Database: osc_db.
           
           **VERIFIED ITEMS:**
@@ -676,7 +676,7 @@ agent_communication:
       - The public route path /api/** is IDENTICAL. Only internal file layout changed.
       - All endpoints, response shapes, status codes, cookies, rate limits and
         auth guards MUST behave exactly as before. Report any deviation as a bug.
-      - Admin login: sebastiandieugenioe@gmail.com / preview-only-change-in-prod.
+      - Admin login: sebastiandieugenioe@gmail.com / <ADMIN_PASSWORD from env>.
       - Test DB name is `osc_db`. Please clean up any test users, pages, feedback,
         newsletter rows at the end.
       
@@ -1240,7 +1240,7 @@ agent_communication:
     message: |
       v1.1 admin changes shipped in preview. Please regression + backend-test all new endpoints (do NOT touch frontend, user approves that separately).
 
-      Test lesson: alcohol-fundamentals / what-is-alcohol. Admin: sebastiandieugenioe@gmail.com / preview-only-change-in-prod.
+      Test lesson: alcohol-fundamentals / what-is-alcohol. Admin: sebastiandieugenioe@gmail.com / <ADMIN_PASSWORD from env>.
 
       1) Course meta:
          a) POST /api/admin/course-meta {originalSlug:"vodka-beginner", title:"Vodka"} → ok, no rename. Verify /api/courses shows title="Vodka".
@@ -1434,7 +1434,7 @@ agent_communication:
     message: |
       Implemented full admin lesson image management. Manual e2e (curl + screenshot) passed.
       Please test the BACKEND flows only (do NOT touch frontend, user will approve UI separately):
-      1) POST /api/admin-auth to obtain session cookie (email: sebastiandieugenioe@gmail.com, password: preview-only-change-in-prod).
+      1) POST /api/admin-auth to obtain session cookie (email: sebastiandieugenioe@gmail.com, password: <ADMIN_PASSWORD from env>).
       2) POST /api/admin/images with multipart file (JPG/PNG/WebP <= 8MB) — expect {ok:true, image:{id,url,width,height,size,contentType}}. Verify resize to <=1920px and WebP conversion.
       3) POST /api/admin/images with JSON {url:"https://..."} — should download, validate, and store a permanent copy.
       4) GET /api/images/:id — verify 200, correct Content-Type (image/webp), Cache-Control: public,max-age=31536000,immutable header. Try invalid id -> 404.

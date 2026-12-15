@@ -19,7 +19,7 @@ API_BASE = f"{BASE_URL}/api"
 
 # Admin credentials from test_credentials.md
 ADMIN_EMAIL = "sebastiandieugenioe@gmail.com"
-ADMIN_PASSWORD = "preview-only-change-in-prod"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")  # set in your shell, never in the repo
 
 # Test state
 test_users = []
