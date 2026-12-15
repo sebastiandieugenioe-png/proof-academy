@@ -120,6 +120,44 @@ function Overview() {
           <Stat label="Course completion rate" value={`${data.learning.completionRate}%`} />
         </div>
       </div>
+      {Array.isArray(data.lessonWeeks) && data.lessonWeeks.length > 0 && (
+        <div>
+          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2 flex items-center gap-2">
+            Lessons by week <span className="text-[10px] text-slate-400 font-normal normal-case">· anonymous counters · with and without account · UTC weeks</span>
+          </div>
+          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table className="w-full text-sm">
+              <thead className="text-xs text-slate-500 uppercase tracking-wide">
+                <tr className="border-b border-slate-100">
+                  <th className="px-3 py-2 text-left">Week</th>
+                  <th className="px-3 py-2 text-right">Started (no account)</th>
+                  <th className="px-3 py-2 text-right">Finished (no account)</th>
+                  <th className="px-3 py-2 text-right">Started (account)</th>
+                  <th className="px-3 py-2 text-right">Finished (account)</th>
+                  <th className="px-3 py-2 text-right">People who finished ≥1*</th>
+                  <th className="px-3 py-2 text-right">Of them, back from last week*</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.lessonWeeks.map((w) => (
+                  <tr key={w.week} className="border-b border-slate-50 last:border-0">
+                    <td className="px-3 py-2 font-medium text-slate-800">{w.week}</td>
+                    <td className="px-3 py-2 text-right">{w.startedAnon}</td>
+                    <td className="px-3 py-2 text-right">{w.completedAnon}</td>
+                    <td className="px-3 py-2 text-right">{w.startedAccount}</td>
+                    <td className="px-3 py-2 text-right">{w.completedAccount}</td>
+                    <td className="px-3 py-2 text-right">{w.learners}</td>
+                    <td className="px-3 py-2 text-right">{w.returning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-[11px] text-slate-500">
+            * Only browsers that accepted cookies/storage are counted as people. Started/finished count every lesson, consent or not. No ids, IPs or cookies are stored.
+          </p>
+        </div>
+      )}
       {data.deletions && (
         <div>
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2 flex items-center gap-2">
