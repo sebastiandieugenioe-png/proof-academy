@@ -26,6 +26,7 @@ import { handle as adminCoursesHandle } from '@/lib/api/handlers/admin-courses';
 import { handle as adminImagesHandle, handleUpload as adminImagesUpload } from '@/lib/api/handlers/admin-images';
 import { handle as adminHandle } from '@/lib/api/handlers/admin';
 import { handle as trackingHandle } from '@/lib/api/handlers/tracking';
+import { handle as lessonStatsHandle } from '@/lib/api/handlers/lesson-stats';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -48,6 +49,7 @@ const HANDLERS = [
   adminImagesHandle,
   adminHandle,
   trackingHandle,
+  lessonStatsHandle,
 ];
 
 async function dispatch(ctx) {

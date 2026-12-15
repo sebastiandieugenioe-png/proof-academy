@@ -12,6 +12,7 @@ import PublicFooter from '@/components/PublicFooter'
 import OscLogo from '@/components/OscLogo'
 import FeedbackButton from '@/components/FeedbackButton'
 import LessonDiagram from '@/components/LessonDiagram'
+import { isoWeek, previousIsoWeek } from '@/lib/iso-week'
 import { HERO_PHOTO, PROCESS_PHOTOS, courseCover, unsplash } from '@/lib/visuals'
 
 const ICONS = { Flame, GlassWater, Sparkles }
@@ -64,6 +65,36 @@ const api = async (path, opts = {}) => {
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
   return data
+}
+
+// Anonymous lesson counters (see lib/api/handlers/lesson-stats.js). Sent for
+// every visitor, with or without an account. No id is sent or stored.
+// The one-line local note "last week I was counted" (osc.statsWeek, a week key
+// like "2026-W51") is only read/written with consent (osc_consent cookie).
+const STATS_WEEK_KEY = 'osc.statsWeek'
+const hasStorageConsent = () => {
+  try { return document.cookie.split('; ').some((c) => c === 'osc_consent=1') } catch { return false }
+}
+const sendLessonStat = (event, courseSlug, lessonSlug) => {
+  try {
+    const body = { event, courseSlug, lessonSlug }
+    if (event === 'complete' && hasStorageConsent()) {
+      const week = isoWeek()
+      const last = window.localStorage.getItem(STATS_WEEK_KEY)
+      if (last !== week) {
+        body.firstThisWeek = true
+        body.returning = last === previousIsoWeek()
+        window.localStorage.setItem(STATS_WEEK_KEY, week)
+      }
+    }
+    fetch('/api/lesson-stats', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      keepalive: true,
+      body: JSON.stringify(body),
+    }).catch(() => {})
+  } catch { /* counters must never break a lesson */ }
 }
 
 // initialCourses / initialRoute come from the server (app/page.js) so the first
@@ -791,6 +822,7 @@ const LessonView = ({ courseSlug, lessonSlug, user, onNav }) => {
   const [error, setError] = useState(null)
   const [step, setStep] = useState(0)
   const startedAt = useMemo(() => Date.now(), [courseSlug, lessonSlug])
+  const countedStart = useRef(null) // the effect re-runs when `user` loads; count a start once
   useEffect(() => {
     let cancelled = false
     setData(null); setError(null); setStep(0)
@@ -799,6 +831,8 @@ const LessonView = ({ courseSlug, lessonSlug, user, onNav }) => {
         if (cancelled) return
         if (!d || typeof d !== 'object') { setError('This module could not be loaded.'); return }
         setData(d)
+        const key = `${courseSlug}/${lessonSlug}`
+        if (countedStart.current !== key) { countedStart.current = key; sendLessonStat('start', courseSlug, lessonSlug) }
       })
       .catch((e) => {
         if (cancelled) return
@@ -809,6 +843,7 @@ const LessonView = ({ courseSlug, lessonSlug, user, onNav }) => {
     return () => { cancelled = true }
   }, [courseSlug, lessonSlug, user])
   const complete = async (quizScore) => {
+    sendLessonStat('complete', courseSlug, lessonSlug)
     if (!user) return
     const minutes = Math.max(1, Math.round((Date.now() - startedAt) / 60000))
     try { await api('/progress', { method: 'POST', body: { courseSlug, lessonSlug, step: 'done', completed: true, minutesSpent: minutes, quizScore } }) }
