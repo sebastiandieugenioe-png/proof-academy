@@ -2,6 +2,7 @@
 Comprehensive Playwright test for Newsletter GDPR compliance
 Tests all 9 flows from the review request
 """
+import os
 import asyncio
 import time
 from playwright.async_api import async_playwright, Page
@@ -9,7 +10,7 @@ from playwright.async_api import async_playwright, Page
 # Test configuration
 BASE_URL = "https://proof-academy.preview.emergentagent.com"
 ADMIN_EMAIL = "sebastiandieugenioe@gmail.com"
-ADMIN_PASSWORD = "preview-only-change-in-prod"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")  # set in your shell, never in the repo
 
 # Generate unique timestamp for test emails
 TS = int(time.time())

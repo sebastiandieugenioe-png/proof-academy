@@ -3,13 +3,14 @@
 Focused test to verify critical issues from SESSION 10
 """
 
+import os
 import requests
 import json
 from datetime import datetime
 
 BASE_URL = "https://proof-academy.preview.emergentagent.com/api"
 ADMIN_EMAIL = "sebastiandieugenioe@gmail.com"
-ADMIN_PASSWORD = "preview-only-change-in-prod"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")  # set in your shell, never in the repo
 
 admin_session = requests.Session()
 

@@ -4,6 +4,7 @@ Backend test suite for OSC Journal subscription endpoint - Rate-limit aware vers
 Tests POST /api/journal/subscribe with comprehensive coverage
 """
 
+import os
 import requests
 import time
 import uuid
@@ -253,7 +254,7 @@ print("=" * 80)
 print(f"\nTest 11 - Reserved slug 'journal'")
 admin_response = requests.post(
     f"{API_BASE}/admin-auth",
-    json={"email": "sebastiandieugenioe@gmail.com", "password": "preview-only-change-in-prod"},
+    json={"email": "sebastiandieugenioe@gmail.com", "password": os.environ.get("ADMIN_PASSWORD", "")},
     timeout=10
 )
 

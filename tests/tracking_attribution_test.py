@@ -31,7 +31,7 @@ import requests
 
 BASE_URL = os.environ.get("NEXT_PUBLIC_BASE_URL", "http://localhost:3000")
 ADMIN_EMAIL = os.environ.get("ADMIN_EMAILS", "sebastiandieugenioe@gmail.com").split(",")[0].strip()
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "preview-only-change-in-prod")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
 API = f"{BASE_URL}/api"
 
 

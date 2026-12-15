@@ -3,7 +3,7 @@
 **Date:** July 10, 2026  
 **Environment:** Preview (https://proof-academy.preview.emergentagent.com)  
 **Database:** osc_db  
-**Admin Credentials:** sebastiandieugenioe@gmail.com / preview-only-change-in-prod  
+**Admin Credentials:** sebastiandieugenioe@gmail.com / <ADMIN_PASSWORD from env>  
 **Tester:** Testing Agent (Automated)
 
 ---
