@@ -12,6 +12,7 @@ export default async function sitemap() {
   const base = [
     { url: `${site}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
     { url: `${site}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${site}/learn`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${site}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     ...GUIDES.map((g) => ({
       url: `${site}/guides/${g.slug}`,
