@@ -1,11 +1,12 @@
 // Shared public footer for every user-facing page.
-// Contains: brand line, legal-page links, and a responsible-drinking disclaimer.
+// Contains: brand line, lesson index and legal-page links, and a responsible-drinking disclaimer.
 // Server component (no client-side state) — safe to import from any page.
 
 import Link from 'next/link';
 import OscLogo from './OscLogo';
 
-const LEGAL_LINKS = [
+const FOOTER_LINKS = [
+  { href: '/learn', label: 'All lessons' },
   { href: '/privacy', label: 'Privacy Policy' },
   { href: '/terms', label: 'Terms of Service' },
   { href: '/cookies', label: 'Cookie Policy' },
@@ -22,7 +23,7 @@ export default function PublicFooter() {
           <OscLogo variant="full" size={22} />
         </div>
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-          {LEGAL_LINKS.map((l) => (
+          {FOOTER_LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="text-slate-600 hover:text-slate-900 hover:underline underline-offset-4">
               {l.label}
             </Link>

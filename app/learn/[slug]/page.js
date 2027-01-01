@@ -163,7 +163,7 @@ export default async function Page({ params }) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: course.title, item: `${siteUrl}/learn/${slug}` },
+      { '@type': 'ListItem', position: 2, name: course.title, item: `${siteUrl}/learn#${course.slug}` },
       { '@type': 'ListItem', position: 3, name: lesson.title, item: `${siteUrl}/learn/${slug}` },
     ],
   };
@@ -186,7 +186,7 @@ export default async function Page({ params }) {
         <nav aria-label="Breadcrumb" className="text-xs text-slate-500 mb-4">
           <Link href="/" className="hover:text-blue-700">Home</Link>
           <span className="mx-1.5">/</span>
-          <span className="text-slate-600">{course.title}</span>
+          <Link href={`/learn#${course.slug}`} className="hover:text-blue-700">{course.title}</Link>
           <span className="mx-1.5">/</span>
           <span className="text-slate-800">{lesson.title}</span>
         </nav>
@@ -246,6 +246,7 @@ export default async function Page({ params }) {
                 </li>
               ))}
             </ul>
+            <Link href="/learn" className="mt-4 inline-flex h-10 items-center text-sm font-medium text-blue-700 hover:underline">See all lessons</Link>
           </section>
         </article>
       </main>
